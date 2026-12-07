@@ -5,3 +5,24 @@
 .filter-btn.is-active {
   outline: 3px solid var(--bs-primary-border);
 }
+
+h1 {
+  color: #ffffff;
+  text-shadow: 2px 2px #1d207d;
+}
+
+button {
+  background-color: #53a0df;
+  color: white;
+}
+
+h2 {
+  color: #53a0df;
+  text-shadow: 1px 1px #1d207d;
+}
+
+header {
+  background-color: #53a0df;
+  color: white;
+  text-shadow: 1px 1px #1d207d;
+}
