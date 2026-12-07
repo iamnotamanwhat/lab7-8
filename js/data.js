@@ -1,4 +1,6 @@
 // Campus Cafe items: each one becomes a card on index.html
+
+// make the objects that will be on the cards
 const items = [
   { id: 1, title: "Latte", category: "Drinks", price: 4 },
   { id: 2, title: "Iced Coffee", category: "Drinks", price: 5 },

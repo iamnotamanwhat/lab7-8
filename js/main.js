@@ -12,11 +12,14 @@
 // - Dark mode button (#themeBtn): switch data-bs-theme on <html>
 //   between "light" and "dark", change its text, and update aria-pressed.
 
+//page heading text
 const pageTitle = document.querySelector("#pageTitle");
-pageTitle.textContent = "UTM Campus Cafe";
+pageTitle.textContent = "UTM Campus Cafe"; 
 
+
+ // hide or show note and update button text and aria-expanded
 const note = document.querySelector("#note");
-const noteBtn = document.querySelector("#noteBtn");
+const noteBtn = document.querySelector("#noteBtn");  //select the note button
 noteBtn.addEventListener("click", function () {
   note.classList.toggle("d-none");
   const isHidden = note.classList.contains("d-none");
@@ -24,13 +27,14 @@ noteBtn.addEventListener("click", function () {
   noteBtn.setAttribute("aria-expanded", String(!isHidden));
 });
 
+// switch between light and dark mode
 const html = document.documentElement;
 const themeBtn = document.querySelector("#themeBtn");
 themeBtn.addEventListener("click", function () {
   const isDark = html.getAttribute("data-bs-theme") === "dark";
   html.setAttribute("data-bs-theme", isDark ? "light" : "dark");
   themeBtn.textContent = isDark ? "Dark mode" : "Light mode";
-  themeBtn.setAttribute("aria-pressed", String(!isDark));
+  themeBtn.setAttribute("aria-pressed", String(!isDark)); 
   });
 
 // PART C: CARDS FROM THE ARRAY
@@ -43,6 +47,8 @@ themeBtn.addEventListener("click", function () {
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+
+// turn a price into a label for the card
 function priceLabel(price) {
   if (price === 0) {
     return "Free";
@@ -53,6 +59,8 @@ function priceLabel(price) {
   }
 }
 
+
+// return the HTML for one card
 function cardHTML(item) {
   return `
     <div class="col-12 md:col-6 lg:col-4">
@@ -68,17 +76,23 @@ function cardHTML(item) {
     </div>`;
 }
 
+// draw the cards into #tourList
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
 
+// show the count of items
 const count = document.querySelector("#count");
 count.textContent = `Showing ${items.length} items`;
 
+// select the saved counter on the page
 const savedCount = document.querySelector("#savedCount");
+
+// count the saved buttons and show the number in #savedCount
 function updateSavedCount() {
   savedCount.textContent = tourList.querySelectorAll(".save-btn.is-saved").length;
 }
 
+// toggle Save buttons and update the saved count
 tourList.addEventListener("click", function (event) {
   const btn = event.target.closest(".save-btn");
   if (!btn) return; // the click was not on a Save button
