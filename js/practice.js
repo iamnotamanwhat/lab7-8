@@ -9,62 +9,52 @@ function show(text) {
   results.appendChild(li);
 }
 
-// Task 1: Variables
-
-const Name = "Michelle";
+// Task 1: Variables – name and city consts, visits counter, template string
+const myName = "Michelle";
 const city = "Mississauga";
 let visits = 0;
 visits += 1;
-show(`Hello, my name is ${Name}. I live in ${city}. I have visited this page ${visits} time(s).`);
+show(`Hello, my name is ${myName}. I live in ${city}. I have visited this page ${visits} time(s).`);
 
-// Task 2: Function and if (ticketLabel)
+// Task 2: ticketLabel returns Child, Adult or Senior based on age
 function ticketLabel(age) {
   if (age < 12) {
-    return "Child Ticket";
-  } else if (age >= 13 && age <= 64) {
-    return "Adult Ticket";
+    return "Child";
+  } else if (age < 65) {
+    return "Adult";
   } else {
-    return "Senior Ticket";
+    return "Senior";
   }
 }
+show(`Age 8: ${ticketLabel(8)}`);
+show(`Age 30: ${ticketLabel(30)}`);
+show(`Age 70: ${ticketLabel(70)}`);
 
-show('age 8: ${ticketLabel(8)}');
-show('age 30: ${ticketLabel(30)}');
-show('age 70: ${ticketLabel(70)}');
-
-
-// Task 3: Array of places
-
+// Task 3: Array of places – show the count, the last place, then every place
 const places = ["Toronto", "Mississauga", "Montreal", "Calgary", "Ottawa"];
-show('numver of places: ${places.length}');
-show('last place: ${places[places.length - 1]}');
-for (cost place of places) {
+show(`Number of places: ${places.length}`);
+show(`Last place: ${places[places.length - 1]}`);
+for (const place of places) {
   show(place);
 }
 
-
-// Task 4: Array of objects
-
-const menu=[
-  {title: "Cheeseburger", category: "meal", price: 5},
-  {title: "Fries", category: "side", price: 3},
-  {title: "Soda", category: "beverage", price: 1},
-  {title: "Muffin", category: "snack", price: 2}
+// Task 4: Array of objects – show "Title: $price" for each item
+const menu = [
+  { title: "Cheeseburger", category: "Meals", price: 5 },
+  { title: "Fries", category: "Snacks", price: 3 },
+  { title: "Soda", category: "Drinks", price: 1 },
+  { title: "Muffin", category: "Snacks", price: 2 },
 ];
-
 for (const item of menu) {
-  show('${item.title} (${item.category}) - $${item.price}');
+  show(`${item.title}: $${item.price}`);
 }
 
-// Task 5: Function with a loop (totalPrice)
-
+// Task 5: totalPrice adds up the price of every object in an array
 function totalPrice(items) {
   let total = 0;
   for (const item of items) {
     total += item.price;
   }
   return total;
-
 }
-
-show('Total price: $${totalPrice(menu)}');
+show(`Total price: $${totalPrice(menu)}`);
